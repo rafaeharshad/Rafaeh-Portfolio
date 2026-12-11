@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Teen Musafir · Case Study · Rafaeh Arshad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--walnut:#3b2416;--oxblood:#7a1f1f;--oxblood-soft:#9a3030;--amber:#e0a24a;--amber-glow:#ffb861;--parchment:#efe3c8;--parchment-dim:#d9c9a6;--midnight:#0b1220;--ink:#2a1a10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 0%,#2a1a10 0%,var(--midnight) 60%);color:var(--parchment);font-family:"Lora",Georgia,serif;font-size:1.02rem;line-height:1.75;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:4rem 6vw 6rem}
+.back{display:inline-block;font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.74rem;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:2.4rem;border-bottom:1px solid var(--walnut);padding-bottom:.3rem}
+.back:hover{color:var(--amber-glow)}
+.eyebrow{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.74rem;letter-spacing:.35em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;color:var(--parchment);margin:.6rem 0 .8rem}
+.lede{font-style:italic;color:var(--parchment-dim);font-size:1.1rem;margin-bottom:2.4rem;padding-bottom:2rem;border-bottom:1px solid var(--walnut)}
+h2{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-weight:400;font-size:1.6rem;color:var(--amber-glow);margin:2.8rem 0 .9rem}
+p{color:var(--parchment-dim);margin-bottom:1rem}
+p strong{color:var(--parchment)}
+ul{list-style:none;margin:.4rem 0 1rem}
+li{position:relative;padding-left:1.3rem;margin-bottom:.6rem;color:var(--parchment-dim)}
+li::before{content:"\2014";position:absolute;left:0;color:var(--oxblood-soft)}
+.card{background:linear-gradient(170deg,#f4e9d0,#e6d4ae);color:var(--ink);padding:1.8rem 2rem;margin:1.6rem 0;box-shadow:0 14px 34px rgba(0,0,0,.5);border:1px dashed rgba(42,26,16,.35)}
+.card h3{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:1.2rem;color:#000;margin-bottom:.5rem}
+.card p,.card li,.card strong{color:#000}
+.card li::before{color:var(--oxblood)}
+.stat{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:1.25rem;color:#000;margin-top:.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 0}
+.tag{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);color:#fff;padding:.25rem .55rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.92rem}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--walnut);vertical-align:top}
+th{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-weight:400;color:var(--amber);letter-spacing:.05em}
+td{color:var(--parchment-dim)}
+.foot{margin-top:3.4rem;padding-top:1.6rem;border-top:1px solid var(--walnut);font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--parchment-dim)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);border-bottom:1px solid var(--walnut);backdrop-filter:blur(6px)}
+.topbar .in{max-width:820px;margin:0 auto;padding:.9rem 6vw;display:flex;align-items:center;justify-content:space-between}
+.backbtn{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--parchment);background:none;border:1px solid var(--walnut);padding:.5rem 1rem;cursor:pointer;text-decoration:none}
+.backbtn:hover,.backbtn:focus-visible{color:var(--amber-glow);border-color:var(--amber);outline:none}
+.topbar .who{font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--parchment-dim)}
+.hud{position:fixed;bottom:1.4rem;right:1.4rem;z-index:50;display:flex;align-items:center;gap:.8rem;white-space:nowrap;background:rgba(11,18,32,.9);border:1px solid var(--walnut);padding:.55rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none;font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--parchment-dim)}
+.hud b{font-size:.72rem;letter-spacing:.1em;color:var(--amber-glow);margin-left:.45rem}
+.hud i{width:1px;height:14px;background:var(--walnut)}
+h1,h2,h3{font-weight:600!important}
+.work{margin:0 0 2.4rem}
+.work h2{margin-top:1.4rem}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+.work-item{background:none;border:0;padding:0;cursor:pointer;text-align:left;color:inherit}
+.work-frame{display:block;aspect-ratio:9/16;overflow:hidden;border:1px solid var(--walnut);background:#000;box-shadow:0 12px 28px rgba(0,0,0,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.work-frame video,.work-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.work-item:hover .work-frame,.work-item:focus-visible .work-frame{transform:translateY(-5px);border-color:var(--amber)}
+.work-item:focus-visible{outline:none}
+.work-item.is-open .work-frame{visibility:hidden}
+.work-cap{display:block;margin-top:.5rem;font-family:"Jost",Futura,"Helvetica Neue",sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--parchment-dim)}
+.pop{position:fixed;inset:0;z-index:300;pointer-events:none}
+.pop.open{pointer-events:auto}
+.pop-bg{position:absolute;inset:0;background:rgba(5,4,3,.84);backdrop-filter:blur(6px);opacity:0;transition:opacity .5s ease}
+.pop.open .pop-bg{opacity:1}
+.pop-box{position:fixed;overflow:hidden;background:#000;border:1px solid var(--amber);box-shadow:0 30px 90px rgba(0,0,0,.85);transition:top .55s cubic-bezier(.2,.8,.2,1),left .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
+.pop-box video,.pop-box img{width:100%;height:100%;object-fit:cover;display:block}
+.pop.open .pop-box video,.pop.open .pop-box img{object-fit:contain}
+/* Mobile optimisation */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.pop-bg{-webkit-backdrop-filter:blur(6px)}
+.topbar{-webkit-backdrop-filter:blur(6px);padding-top:env(safe-area-inset-top)}
+button,a{touch-action:manipulation}
+@media (max-width:600px){
+  .wrap{padding:2.4rem 5vw 7rem}
+  h1{font-size:2.1rem}
+  .card{padding:1.4rem 1.2rem}
+  table{font-size:.84rem}
+  th,td{padding:.5rem .4rem}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .hud{left:.6rem;right:.6rem;bottom:calc(.7rem + env(safe-area-inset-bottom));justify-content:center;gap:.5rem;padding:.45rem .6rem;font-size:.56rem;letter-spacing:.1em}
+  .hud b{font-size:.6rem;margin-left:.3rem}
+  .pop-box{max-width:94vw}
+}
+/* Desktop + large monitors */
+@media (min-width:1700px){html{font-size:112.5%}.wrap{max-width:920px}}
+@media (min-width:2200px){html{font-size:131.25%}.wrap{max-width:1060px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="backbtn" id="backBtn" href="../index.html#cases">&larr; Back</a>
+  <span class="who">Rafaeh Arshad</span>
+</div></header>
+<main class="wrap">
+  <p class="eyebrow">Case Study · Dec 2026</p>
+  <h1>Teen Musafir</h1>
+  <p class="lede">A community-first travel company. I built its content and marketing around one idea: sell the experience, not just the view.</p>
+  <div class="tags" style="margin:0 0 1.6rem"><span class="tag">Podcast</span><span class="tag">Documentary</span><span class="tag">Trip Marketing</span><span class="tag">Safety for Women</span></div>
+  <section class="work" aria-label="The work">
+    <h2>The Work</h2>
+    <div class="work-grid"><button class="work-item" type="button" data-type="video" data-full="../media/teen-musafir-snowfest.mp4" data-poster="../media/teen-musafir-snowfest-poster.jpg" aria-label="Play Snowfest"><span class="work-frame"><video src="../media/teen-musafir-snowfest-preview.mp4" poster="../media/teen-musafir-snowfest-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></span><span class="work-cap">Snowfest</span></button></div>
+  </section>
+  <div class="card"><h3>At a glance</h3><p>Reach of up to <strong>6M+</strong>, across more than fifteen trips, with every trip sold out.</p><p>Teen Musafir runs group trips, including end-to-end trips from Karachi. Instead of treating travellers as customers on a tour, it builds a community around travel: people who go together, share the experience and come back.</p></div><h2>The brief</h2><p>Teen Musafir needed to stand out in a very crowded space and fill trips with the right people. The content had to build a brand, a community and demand for each individual trip, all at once.</p><h2>The challenge</h2><ul><li><strong>Everyone sells the north.</strong> Pakistan's mountains show up in every travel company's feed, usually as the same beautiful views.</li><li><strong>Views don't set you apart.</strong> If the pitch is only scenery, there's no reason to pick one company over another.</li><li><strong>Many trips, many audiences.</strong> With 15+ trips, one generic content plan would never fit all of them.</li></ul><h2>The idea</h2><p>Everyone sells how beautiful the north is. We sold what it feels like to be there. The story was the people you'd travel with, the moments you'd share and the community you'd become part of.</p><p><strong>A key USP: safety for women.</strong> For many women, joining a group trip to the mountains comes with a real question: will I be safe? Making safety a central part of the message gave Teen Musafir a clear reason to be chosen.</p><h2>The process</h2><ul><li><strong>Study the trip's audience.</strong> Age, interests, what they wanted from a trip and what would make them say yes.</li><li><strong>Find the experience.</strong> What made this trip different, beyond the destination itself.</li><li><strong>Tailor the plan and content.</strong> The tone, format and message were shaped for that audience.</li><li><strong>Launch and manage end to end.</strong> From the first announcement through to the journey itself.</li><li><strong>Capture the experience.</strong> Content from the trip became the proof for the next one.</li><li><strong>Measure and refine.</strong> I carried the learnings into the next trip.</li></ul><h2>The work</h2><ul><li><strong>The Musafir Way podcast.</strong> I started the brand's podcast, giving Teen Musafir a voice beyond trip announcements.</li><li><strong>The first travel documentary.</strong> I created Teen Musafir's first travel documentary, showing the community-first experience and the mountains together.</li><li><strong>End-to-end trip marketing from Karachi.</strong> I launched and managed the social and content side of more than fifteen trips.</li><li><strong>Kashmir content.</strong> When the Kashmir issue peaked, I created content that showed the human and cultural side of both states.</li><li><strong>YouTube and community.</strong> I managed the whole YouTube channel alongside community content.</li><li><strong>Safety for women as a USP.</strong> Promoted across the content, so women could see that these trips were designed with their security in mind.</li></ul><h2>The results</h2><ul><li>Reach of up to 6M+, with all trips sold out.</li><li>15+ trips marketed, each with its own tailored plan.</li><li>A podcast and a first documentary that gave the brand depth beyond trip posts.</li><li>Safety for women promoted as a main USP, giving women a reason to trust and choose the brand.</li></ul><h2>What I learned</h2><ul><li><strong>Experience beats scenery.</strong> Views are easy to copy, but a feeling and a community are not.</li><li><strong>Know the audience first.</strong> Studying who each trip was for made every plan sharper.</li><li><strong>Long-form builds trust.</strong> A documentary and a podcast showed the brand's values in a way short posts couldn't.</li><li><strong>Be thoughtful when topics peak.</strong> Content on sensitive issues works best when it leads with humanity and shared culture.</li><li><strong>Safety is a selling point.</strong> Making women's safety visible built trust with an audience that has real concerns when travelling.</li></ul>
+  <p class="foot">Rafaeh Arshad · Case Study</p>
+</main>
+<div class="pop" id="pop" aria-hidden="true"><div class="pop-bg"></div><div class="pop-box" id="popBox" role="dialog" aria-modal="true" aria-label="Playing work"></div></div>
+<script>
+/* Back: return to the previous page if there is one, otherwise to the case studies */
+document.getElementById('backBtn').addEventListener('click', function (e) {
+  if (history.length > 1 && document.referrer) { e.preventDefault(); history.back(); }
+});
+</script>
+<script>
+/* Carnival gunshot on every tap (same sound as the main site) */
+(function () {
+  let ctx, buf;
+  addEventListener('pointerdown', function () {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime;
+    if (!buf) { buf = ctx.createBuffer(1, ctx.sampleRate * .5, ctx.sampleRate); const d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const n = ctx.createBufferSource(); n.buffer = buf;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = .8;
+    const g = ctx.createGain(); g.gain.setValueAtTime(1, t); g.gain.exponentialRampToValueAtTime(.001, t + .18);
+    n.connect(bp); bp.connect(g); g.connect(ctx.destination); n.start(t); n.stop(t + .25);
+    const o = ctx.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+    const og = ctx.createGain(); og.gain.setValueAtTime(.8, t); og.gain.exponentialRampToValueAtTime(.001, t + .16);
+    o.connect(og); og.connect(ctx.destination); o.start(t); o.stop(t + .2);
+  }, { passive: true });
+})();
+</script>
+<div class="hud" aria-live="polite"><span>Shots taken <b id="hudShots">0</b></span><i></i><span>Targets shot <b id="hudTargets">0</b></span></div>
+<script>
+(function () {
+  const sE = document.getElementById('hudShots'), tE = document.getElementById('hudTargets');
+  let s = 0, g = 0;
+  try { const v = JSON.parse(localStorage.getItem('rafaehHud') || '{}'); if (Date.now() - (v.t || 0) < 1800000) { s = v.s || 0; g = v.g || 0; } } catch (e) {}
+  sE.textContent = s; tE.textContent = g;
+  addEventListener('pointerdown', function (e) {
+    s++; sE.textContent = s;
+    if (e.target.closest('.work-item, a, button, .card, .tag, table')) { g++; tE.textContent = g; }
+    try { localStorage.setItem('rafaehHud', JSON.stringify({ s: s, g: g, t: Date.now() })); } catch (err) {}
+  }, { passive: true });
+})();
+</script>
+<script>
+/* Work gallery: tap a piece and it grows out of its tile and plays; tap outside or press Escape to send it back */
+(function () {
+  const pop = document.getElementById('pop'), box = document.getElementById('popBox');
+  let cur = null, busy = false;
+  const rectOf = el => { const r = el.getBoundingClientRect(); return { top: r.top, left: r.left, width: r.width, height: r.height }; };
+  const place = r => { box.style.top = r.top + 'px'; box.style.left = r.left + 'px'; box.style.width = r.width + 'px'; box.style.height = r.height + 'px'; };
+  function target(item) {
+    const m = item.querySelector('video, img'); let ratio = 9 / 16;
+    if (m && m.videoWidth) ratio = m.videoWidth / m.videoHeight; else if (m && m.naturalWidth) ratio = m.naturalWidth / m.naturalHeight;
+    let h = innerHeight * .86, w = h * ratio; if (w > innerWidth * .92) { w = innerWidth * .92; h = w / ratio; }
+    return { top: (innerHeight - h) / 2, left: (innerWidth - w) / 2, width: w, height: h };
+  }
+  function open(item) {
+    if (cur || busy) return; cur = item;
+    box.style.transition = 'none'; place(rectOf(item.querySelector('.work-frame'))); box.innerHTML = '';
+    if (item.dataset.type === 'video') {
+      const v = document.createElement('video'); v.src = item.dataset.full; v.poster = item.dataset.poster || '';
+      v.playsInline = true; v.loop = true; v.controls = true; box.appendChild(v); v.play().catch(() => {});
+    } else { const i = document.createElement('img'); i.src = item.dataset.full; i.alt = item.getAttribute('aria-label') || ''; box.appendChild(i); }
+    item.classList.add('is-open'); pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false');
+    box.offsetWidth; box.style.transition = ''; place(target(item));
+  }
+  function close() {
+    if (!cur || busy) return; busy = true; const item = cur;
+    const v = box.querySelector('video'); if (v) v.pause();
+    pop.classList.remove('open'); place(rectOf(item.querySelector('.work-frame')));
+    setTimeout(() => { item.classList.remove('is-open'); box.innerHTML = ''; box.removeAttribute('style'); pop.setAttribute('aria-hidden', 'true'); cur = null; busy = false; item.focus({ preventScroll: true }); }, 560);
+  }
+  document.querySelectorAll('.work-item').forEach(b => b.addEventListener('click', () => open(b)));
+  pop.querySelector('.pop-bg').addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
