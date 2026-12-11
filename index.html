@@ -1754,20 +1754,29 @@ document.querySelectorAll('.skill-target').forEach(t => t.addEventListener('poin
   addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   addEventListener('scroll', () => { if (nav.classList.contains('open')) set(false); }, { passive: true });
 })();
-/* RAFAEH bulbs: every ~0.6s a random letter (never the same one twice in a row) lights for half a second */
+/* Name bulbs: random letters flicker on and off at uneven speeds; sometimes two light at once */
 (function () {
   const letters = [...document.querySelectorAll('.landing-v2 .title .outline .ch')];
   const land = document.querySelector('.landing-v2');
   if (!letters.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rand = (min, max) => min + Math.random() * (max - min);
   let last = -1;
+  function pick(exclude) {
+    let i; do { i = Math.floor(Math.random() * letters.length); } while ((i === last || exclude.includes(i)) && letters.length > 2);
+    return i;
+  }
+  function light(i, ms) { letters[i].classList.add('lit'); setTimeout(() => letters[i].classList.remove('lit'), ms); }
   function blink() {
-    let i; do { i = Math.floor(Math.random() * letters.length); } while (i === last && letters.length > 1);
-    last = i;
-    letters[i].classList.add('lit');
-    setTimeout(() => letters[i].classList.remove('lit'), 500);
+    const first = pick([]); last = first;
+    light(first, rand(220, 750));                          // some flashes are quick, some linger
+    if (Math.random() < 0.28) {                            // now and then a second bulb joins in
+      const second = pick([first]);
+      setTimeout(() => light(second, rand(200, 650)), rand(0, 160));
+    }
+    setTimeout(blink, rand(180, 1100));                    // uneven gaps: rapid bursts and slow pauses
   }
   const start = setInterval(() => {
-    if (land.classList.contains('play')) { clearInterval(start); setTimeout(() => setInterval(blink, 620), 1800); }
+    if (land.classList.contains('play')) { clearInterval(start); setTimeout(blink, 1800); }
   }, 200);
 })();
 </script>
