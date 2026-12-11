@@ -775,6 +775,16 @@ h1 em, h2 em { font-weight: 400; }
 .landing-v2.play .solid .ch { animation-delay: calc(.08s * var(--i) + .45s); }
 @keyframes chIn { to { opacity: 1; transform: none; filter: none; } }
 .landing-v2 .title .outline .ch:hover { color: var(--amber-glow); -webkit-text-stroke-color: var(--amber-glow); transition: color .3s; }
+/* RAFAEH: after the letters rise in, they light up one by one in a loop, like chasing carnival bulbs */
+.landing-v2.play .title .outline .ch {
+  animation: chIn .9s cubic-bezier(.2,.7,.2,1) forwards, bulbChase 3.6s ease-in-out infinite;
+  animation-delay: calc(.08s * var(--i) + .15s), calc(1.8s + .3s * var(--i));
+}
+@keyframes bulbChase {
+  0%, 18%, 100% { color: transparent; -webkit-text-stroke-color: var(--parchment); text-shadow: none; }
+  6%, 12% { color: var(--amber-glow); -webkit-text-stroke-color: var(--amber-glow); text-shadow: 0 0 18px rgba(255,184,97,.55), 0 0 42px rgba(255,184,97,.25); }
+}
+@media (prefers-reduced-motion: reduce) { .landing-v2.play .title .outline .ch { animation: none; opacity: 1; transform: none; filter: none; } }
 .landing-v2 .landing-sub { margin-top: 1.6rem; opacity: 0; }
 .landing-v2 .rotator {
   margin-top: 1rem; font-family: var(--font-body); font-style: italic; font-size: clamp(1rem, 2vw, 1.35rem); color: var(--parchment-dim); opacity: 0;
