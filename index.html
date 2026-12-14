@@ -1146,58 +1146,58 @@ button, a { touch-action: manipulation; }
 
   <div class="case-grid">
     <article class="case reveal">
-      <a class="shot-target" href="case-studies/oyo-pakistan.html" target="_blank" rel="noopener" aria-label="Open the O-YO Pakistan case study in a new tab" title="Open case study"></a>
+      <a class="shot-target" href="case-studies/oyo-pakistan.html" aria-label="Open the O-YO Pakistan case study" title="Open case study"></a>
       <div class="ticket">
         <p class="meta">O-YO Pakistan · Content Lead</p>
         <h3>One branch to ten, one launch a month</h3>
         <p class="case-summary">I lead content for a fast-growing froyo brand: a mascot for every flavour, city-first branch launches like Peshawar's truck-art opening, and Melts, a winter dessert to keep people coming in.</p>
         <p class="case-result"><span>Result</span> 10 branches in 6 cities, and Instagram from 15K to 30K in five months.</p>
         <div class="tags"><span class="tag">Brand World</span><span class="tag">Mascots</span><span class="tag">Launch Campaigns</span></div>
-        <a class="more" href="case-studies/oyo-pakistan.html" target="_blank" rel="noopener">Read case study</a>
+        <a class="more" href="case-studies/oyo-pakistan.html">Read case study</a>
       </div>
     </article>
     <article class="case reveal">
-      <a class="shot-target" href="case-studies/fb-brands.html" target="_blank" rel="noopener" aria-label="Open the F&amp;B Brands case study in a new tab" title="Open case study"></a>
+      <a class="shot-target" href="case-studies/fb-brands.html" aria-label="Open the F&amp;B Brands case study" title="Open case study"></a>
       <div class="ticket">
         <p class="meta">F&amp;B Brands · Marketing</p>
         <h3>Five brands, five personalities</h3>
         <p class="case-summary">I marketed five F&amp;B brands, and no two were sold the same way. Each got its own personality, audience and content, from a family restaurant to a neon Gen Z cafe.</p>
         <p class="case-result"><span>Result</span> Five distinct identities, each easy to describe in one line.</p>
         <div class="tags"><span class="tag">Positioning</span><span class="tag">Brand Identity</span><span class="tag">Content Strategy</span></div>
-        <a class="more" href="case-studies/fb-brands.html" target="_blank" rel="noopener">Read case study</a>
+        <a class="more" href="case-studies/fb-brands.html">Read case study</a>
       </div>
     </article>
     <article class="case reveal">
-      <a class="shot-target" href="case-studies/teen-musafir.html" target="_blank" rel="noopener" aria-label="Open the Teen Musafir case study in a new tab" title="Open case study"></a>
+      <a class="shot-target" href="case-studies/teen-musafir.html" aria-label="Open the Teen Musafir case study" title="Open case study"></a>
       <div class="ticket">
         <p class="meta">Teen Musafir · Content &amp; Marketing</p>
         <h3>Selling the experience, not the view</h3>
         <p class="case-summary">A community-first travel company. I built its podcast, first documentary and trip marketing around one idea: sell the experience, not just the view, across more than fifteen trips.</p>
         <p class="case-result"><span>Result</span> Reach up to 6M+, and all trips sold out.</p>
         <div class="tags"><span class="tag">Podcast</span><span class="tag">Documentary</span><span class="tag">Trip Marketing</span><span class="tag">Safety for Women</span></div>
-        <a class="more" href="case-studies/teen-musafir.html" target="_blank" rel="noopener">Read case study</a>
+        <a class="more" href="case-studies/teen-musafir.html">Read case study</a>
       </div>
     </article>
     <article class="case reveal">
-      <a class="shot-target" href="case-studies/mosafir.html" target="_blank" rel="noopener" aria-label="Open the Mosafir case study in a new tab" title="Open case study"></a>
+      <a class="shot-target" href="case-studies/mosafir.html" aria-label="Open the Mosafir case study" title="Open case study"></a>
       <div class="ticket">
         <p class="meta">Mosafir · Content Strategy</p>
         <h3>A destination for travel lovers</h3>
         <p class="case-summary">I turned Mosafir's feed into a destination for travel lovers, using curiosity-led series, destination guides and real tour footage.</p>
         <p class="case-result"><span>Result</span> Reach up to 3M+.</p>
         <div class="tags"><span class="tag">Did You Know</span><span class="tag">UGC Reels</span><span class="tag">Destination Guides</span><span class="tag">Tour Clips</span></div>
-        <a class="more" href="case-studies/mosafir.html" target="_blank" rel="noopener">Read case study</a>
+        <a class="more" href="case-studies/mosafir.html">Read case study</a>
       </div>
     </article>
     <article class="case reveal">
-      <a class="shot-target" href="case-studies/switch-communications.html" target="_blank" rel="noopener" aria-label="Open the Switch Communications case study in a new tab" title="Open case study"></a>
+      <a class="shot-target" href="case-studies/switch-communications.html" aria-label="Open the Switch Communications case study" title="Open case study"></a>
       <div class="ticket">
         <p class="meta">Switch Communications · Social Media</p>
         <h3>Making telecom human</h3>
         <p class="case-summary">I turned a static, product-heavy telecom feed into relatable, humour-led content, anchored by an original show called Corporate Takes.</p>
         <p class="case-result"><span>Result</span> Engagement up to 4M per month.</p>
         <div class="tags"><span class="tag">Humour</span><span class="tag">Corporate Takes</span><span class="tag">Daily Stories</span></div>
-        <a class="more" href="case-studies/switch-communications.html" target="_blank" rel="noopener">Read case study</a>
+        <a class="more" href="case-studies/switch-communications.html">Read case study</a>
       </div>
     </article>
   </div>
@@ -1620,10 +1620,19 @@ document.querySelectorAll('[data-link-placeholder]').forEach(a => {
   });
 })();
 /* Returning from a case study (#cases): skip the intro and land on the case studies */
-if (location.hash === '#cases') {
-  document.body.classList.remove('intro-on');
-  document.getElementById('intro').classList.add('gone');
-}
+/* (also when the phone's or browser's own back button brings the visitor back from one) */
+(function () {
+  const fromCase = /\/case-studies\//.test(document.referrer || '');
+  if (location.hash === '#cases' || fromCase) {
+    document.body.classList.remove('intro-on');
+    document.getElementById('intro').classList.add('gone');
+    if (fromCase && !location.hash) requestAnimationFrame(() => { const c = document.getElementById('cases'); if (c) c.scrollIntoView(); });
+  }
+})();
+/* If the browser restores this page from its back/forward cache, keep the intro closed */
+addEventListener('pageshow', (e) => {
+  if (e.persisted && document.getElementById('intro').classList.contains('gone')) document.body.classList.remove('intro-on');
+});
 /* =========================================================
    G. The Reel: tap a piece and it grows out of its card and plays;
    tap outside (or press Escape) and it shrinks back into place.

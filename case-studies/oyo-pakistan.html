@@ -144,10 +144,7 @@ button,a{touch-action:manipulation}
 </main>
 <div class="pop" id="pop" aria-hidden="true"><div class="pop-bg"></div><div class="pop-box" id="popBox" role="dialog" aria-modal="true" aria-label="Playing work"></div></div>
 <script>
-/* Back: return to the previous page if there is one, otherwise to the case studies */
-document.getElementById('backBtn').addEventListener('click', function (e) {
-  if (history.length > 1 && document.referrer) { e.preventDefault(); history.back(); }
-});
+/* Back: always returns to the case studies on the main page, skipping the intro gate */
 </script>
 <script>
 /* Carnival gunshot on every tap (same sound as the main site) */
